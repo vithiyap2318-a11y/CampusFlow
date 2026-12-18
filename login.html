@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | CampusFlow</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #172554, #2563eb);
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 470px;
+            background: white;
+            padding: 38px;
+            border-radius: 16px;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 30px;
+            font-weight: bold;
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 30px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        h2 {
+            text-align: center;
+            color: #1e293b;
+            margin-bottom: 24px;
+        }
+
+        .role-options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 13px;
+            margin-top: 8px;
+        }
+
+        .role-option {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+            padding: 17px;
+            border: 1px solid #dbeafe;
+            border-radius: 10px;
+            background: #eff6ff;
+            color: #1e40af;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .role-option:hover {
+            background: #dbeafe;
+            border-color: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        .role-icon {
+            font-size: 25px;
+        }
+
+        .role-text strong {
+            display: block;
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .role-text small {
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #334155;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 65px;
+        }
+
+        .show-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            color: #2563eb;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 14px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .login-button:hover {
+            background: #1d4ed8;
+        }
+
+        .error-message {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 22px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .register-link a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #2563eb;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .footer {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+
+        @media(max-width: 480px) {
+            .login-container {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-container">
+
+        <div class="logo">CampusFlow</div>
+
+        <p class="subtitle">
+            Integrated Campus Classroom & Maintenance Management
+        </p>
+
+        {% if not selected_role %}
+
+            <h2>Welcome to CampusFlow</h2>
+
+            <div class="role-options">
+
+                <a class="role-option"
+                   href="{{ url_for('login', role='student') }}">
+                    <span class="role-icon">🎓</span>
+                    <span class="role-text">
+                        <strong>Student Login</strong>
+                        <small>Login to book classrooms and report issues</small>
+                    </span>
+                </a>
+
+                <a class="role-option"
+                   href="{{ url_for('login', role='admin') }}">
+                    <span class="role-icon">🛡️</span>
+                    <span class="role-text">
+                        <strong>Admin Login</strong>
+                        <small>Manage classrooms, bookings and staff</small>
+                    </span>
+                </a>
+
+                <a class="role-option"
+                   href="{{ url_for('login', role='staff') }}">
+                    <span class="role-icon">🧰</span>
+                    <span class="role-text">
+                        <strong>Maintenance Staff Login</strong>
+                        <small>View and update assigned complaints</small>
+                    </span>
+                </a>
+
+            </div>
+
+        {% else %}
+
+            {% if selected_role == 'student' %}
+                <h2>🎓 Student Login</h2>
+            {% elif selected_role == 'admin' %}
+                <h2>🛡️ Admin Login</h2>
+            {% else %}
+                <h2>🧰 Maintenance Staff Login</h2>
+            {% endif %}
+
+            {% if error %}
+                <div class="error-message">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('login') }}">
+
+                <input type="hidden"
+                       name="role"
+                       value="{{ selected_role }}">
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="show-password"
+                            onclick="togglePassword()"
+                        >
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="login-button">
+                    Login
+                </button>
+
+            </form>
+
+            {% if selected_role == 'student' %}
+                <div class="register-link">
+                    Don't have an account?
+                    <a href="{{ url_for('register') }}">
+                        Register as Student
+                    </a>
+                </div>
+            {% endif %}
+
+            <a class="back-link"
+               href="{{ url_for('login') }}">
+                ← Back to Login Options
+            </a>
+
+        {% endif %}
+
+        <div class="footer">
+            © 2026 CampusFlow. All rights reserved.
+        </div>
+
+    </div>
+
+    <script>
+        function togglePassword() {
+
+            const password = document.getElementById("password");
+            const button = document.querySelector(".show-password");
+
+            if (!password || !button) return;
+
+            if (password.type === "password") {
+                password.type = "text";
+                button.textContent = "Hide";
+            } else {
+                password.type = "password";
+                button.textContent = "Show";
+            }
+        }
+    </script>
+
+</body>
+</html>

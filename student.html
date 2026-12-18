@@ -1,0 +1,1140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | CampusFlow</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .header-right a {
+            color: white;
+            text-decoration: none;
+            background: #dc2626;
+            padding: 10px 16px;
+            border-radius: 7px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1250px;
+            margin: 30px auto;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #64748b;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .stat-card h3 {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card p {
+            font-size: 29px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .section h2 {
+            margin-bottom: 20px;
+            font-size: 21px;
+        }
+
+        .filters {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #2563eb;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .room-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .room-card {
+            border: 1px solid #e2e8f0;
+            padding: 18px;
+            border-radius: 10px;
+            background: #fff;
+        }
+
+        .room-card h3 {
+            color: #2563eb;
+            margin-bottom: 12px;
+        }
+
+        .room-card p {
+            color: #64748b;
+            font-size: 14px;
+            margin: 8px 0;
+            line-height: 1.5;
+        }
+
+        .select-room {
+            width: 100%;
+            padding: 10px;
+            margin-top: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .select-room:hover {
+            background: #1d4ed8;
+        }
+
+        .primary-btn {
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .primary-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .cancel-btn {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 13px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+
+        th {
+            background: #eff6ff;
+            color: #1e40af;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .Pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .Approved, .Resolved {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .Rejected, .Cancelled {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .Reported {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .Assigned, .In-Progress {
+            background: #ede9fe;
+            color: #6d28d9;
+        }
+
+        .issue-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .issue-card {
+            border: 1px solid #e2e8f0;
+            padding: 18px;
+            border-radius: 10px;
+        }
+
+        .issue-card h3 {
+            margin-bottom: 10px;
+            color: #1e40af;
+        }
+
+        .issue-card p {
+            color: #64748b;
+            font-size: 14px;
+            margin: 8px 0;
+            line-height: 1.5;
+        }
+
+        .issue-image {
+            max-width: 100%;
+            max-height: 160px;
+            margin-top: 10px;
+            border-radius: 8px;
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 15px;
+            display: none;
+            font-size: 14px;
+        }
+
+        .success {
+            display: block;
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .error {
+            display: block;
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .empty {
+            color: #94a3b8;
+            text-align: center;
+            padding: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #94a3b8;
+        }
+
+        @media(max-width: 850px) {
+            .room-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 650px) {
+            .stats, .room-grid, .issue-grid, .filters {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .section {
+                padding: 17px;
+            }
+
+            .welcome h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">CampusFlow</div>
+
+    <div class="header-right">
+        <span id="studentName">Student</span>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="welcome">
+        <h1>Student Dashboard</h1>
+        <p>Manage your classroom bookings and maintenance complaints.</p>
+    </div>
+
+    <div id="message" class="message"></div>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <h3>Available Classrooms</h3>
+            <p id="roomCount">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>My Booking Requests</h3>
+            <p id="bookingCount">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>My Maintenance Reports</h3>
+            <p id="issueCount">0</p>
+        </div>
+
+    </section>
+
+    <!-- CLASSROOM SEARCH -->
+
+    <section class="section">
+
+        <h2>🔍 Search Classrooms</h2>
+
+        <div class="filters">
+
+            <input
+                type="text"
+                id="searchRoom"
+                placeholder="Search classroom name or building"
+            >
+
+            <select id="floorFilter">
+                <option value="">All Floors</option>
+                <option value="1">Floor 1</option>
+                <option value="2">Floor 2</option>
+                <option value="3">Floor 3</option>
+                <option value="4">Floor 4</option>
+            </select>
+
+            <input
+                type="number"
+                id="capacityFilter"
+                placeholder="Minimum capacity"
+                min="1"
+            >
+
+        </div>
+
+        <div class="room-grid" id="roomList">
+            <p class="empty">Loading classrooms...</p>
+        </div>
+
+    </section>
+
+    <!-- BOOKING REQUEST -->
+
+    <section class="section">
+
+        <h2>📅 Request Classroom Booking</h2>
+
+        <form id="bookingForm">
+
+            <div class="form-group">
+                <label for="bookingRoom">Select Classroom</label>
+
+                <select id="bookingRoom" required>
+                    <option value="">Select a classroom</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="purpose">Purpose</label>
+
+                <input
+                    type="text"
+                    id="purpose"
+                    placeholder="Example: Project Presentation"
+                    required
+                    maxlength="200"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="bookingDate">Booking Date</label>
+
+                <input
+                    type="date"
+                    id="bookingDate"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="startTime">Start Time</label>
+
+                <input
+                    type="time"
+                    id="startTime"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="endTime">End Time</label>
+
+                <input
+                    type="time"
+                    id="endTime"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Submit Booking Request
+            </button>
+
+        </form>
+
+        <p style="margin-top:15px;color:#64748b;font-size:13px;">
+            Note: Your booking will remain Pending until Admin approves it.
+        </p>
+
+    </section>
+
+    <!-- MY BOOKINGS -->
+
+    <section class="section">
+
+        <h2>📋 My Booking History</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Classroom</th>
+                        <th>Purpose</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="bookingTable">
+                    <tr>
+                        <td colspan="6" class="empty">Loading bookings...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- MAINTENANCE REPORT -->
+
+    <section class="section">
+
+        <h2>🛠️ Report Maintenance Issue</h2>
+
+        <form id="issueForm" enctype="multipart/form-data">
+
+            <div class="form-group">
+                <label for="issueTitle">Issue Title</label>
+
+                <input
+                    type="text"
+                    id="issueTitle"
+                    name="title"
+                    placeholder="Example: Projector Not Working"
+                    maxlength="150"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="issueRoom">Classroom</label>
+
+                <select id="issueRoom" name="room" required>
+                    <option value="">Select classroom</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="category">Issue Category</label>
+
+                <select id="category" name="category" required>
+                    <option value="">Select category</option>
+                    <option value="Electrical">Electrical</option>
+                    <option value="Furniture">Furniture</option>
+                    <option value="Projector">Projector</option>
+                    <option value="Network">Network / Wi-Fi</option>
+                    <option value="Cleaning">Cleaning</option>
+                    <option value="Plumbing">Plumbing</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="priority">Priority</label>
+
+                <select id="priority" name="priority" required>
+                    <option value="Low">Low</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="High">High</option>
+                    <option value="Urgent">Urgent</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+
+                <textarea
+                    id="description"
+                    name="description"
+                    rows="4"
+                    placeholder="Explain the problem..."
+                    required
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="image">Upload Issue Image (Optional)</label>
+
+                <input
+                    type="file"
+                    id="image"
+                    name="image"
+                    accept=".png,.jpg,.jpeg,.gif,.webp"
+                >
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Submit Maintenance Report
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- MAINTENANCE TRACKING -->
+
+    <section class="section">
+
+        <h2>🔧 My Maintenance Reports</h2>
+
+        <div class="issue-grid" id="issueList">
+            <p class="empty">Loading maintenance reports...</p>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 CampusFlow | Student Portal
+</footer>
+
+
+<script>
+
+    let allRooms = [];
+    let allBookings = [];
+    let allIssues = [];
+
+    const messageBox = document.getElementById("message");
+
+
+    // HTML SECURITY HELPER
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function(char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[char];
+        });
+    }
+
+
+    // SHOW MESSAGE
+
+    function showMessage(message, type = "success") {
+        messageBox.textContent = message;
+        messageBox.className = "message " + type;
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+        setTimeout(() => {
+            messageBox.className = "message";
+        }, 5000);
+    }
+
+
+    // API HELPER
+
+    async function api(url, options = {}) {
+
+        const response = await fetch(url, options);
+
+        let result;
+
+        try {
+            result = await response.json();
+        } catch {
+            result = {};
+        }
+
+        if (!response.ok) {
+            throw new Error(result.error || "Something went wrong");
+        }
+
+        return result;
+    }
+
+
+    // LOAD DASHBOARD DATA
+
+    async function loadDashboard() {
+
+        try {
+
+            const data = await api("/api/data");
+
+            document.getElementById("studentName").textContent =
+                data.user.name;
+
+            allRooms = data.rooms || [];
+            allBookings = data.bookings || [];
+            allIssues = data.issues || [];
+
+            renderRooms();
+            renderBookings();
+            renderIssues();
+            populateRoomDropdowns();
+
+            document.getElementById("roomCount").textContent =
+                allRooms.length;
+
+            document.getElementById("bookingCount").textContent =
+                allBookings.length;
+
+            document.getElementById("issueCount").textContent =
+                allIssues.length;
+
+        } catch (error) {
+
+            showMessage(error.message, "error");
+
+        }
+
+    }
+
+
+    // RENDER CLASSROOMS
+
+    function renderRooms() {
+
+        const search = document.getElementById("searchRoom")
+            .value.toLowerCase().trim();
+
+        const floor = document.getElementById("floorFilter").value;
+
+        const capacity = Number(
+            document.getElementById("capacityFilter").value
+        ) || 0;
+
+        const filteredRooms = allRooms.filter(room => {
+
+            const roomName = String(room.name).toLowerCase();
+            const building = String(room.building).toLowerCase();
+
+            return (
+                (roomName.includes(search) || building.includes(search)) &&
+                (!floor || String(room.floor) === floor) &&
+                Number(room.capacity) >= capacity
+            );
+
+        });
+
+        const roomList = document.getElementById("roomList");
+
+        if (filteredRooms.length === 0) {
+
+            roomList.innerHTML =
+                '<p class="empty">No classrooms found.</p>';
+
+            return;
+
+        }
+
+        roomList.innerHTML = filteredRooms.map(room => `
+
+            <div class="room-card">
+
+                <h3>${escapeHTML(room.name)}</h3>
+
+                <p><strong>Building:</strong>
+                    ${escapeHTML(room.building)}
+                </p>
+
+                <p><strong>Floor:</strong>
+                    ${escapeHTML(room.floor)}
+                </p>
+
+                <p><strong>Capacity:</strong>
+                    ${escapeHTML(room.capacity)} Students
+                </p>
+
+                <p><strong>Facilities:</strong>
+                    ${escapeHTML(room.facilities)}
+                </p>
+
+                <button
+                    class="select-room"
+                    onclick="selectRoom(${Number(room.id)})"
+                >
+                    Select Classroom
+                </button>
+
+            </div>
+
+        `).join("");
+
+    }
+
+
+    // POPULATE DROPDOWNS
+
+    function populateRoomDropdowns() {
+
+        const bookingRoom = document.getElementById("bookingRoom");
+        const issueRoom = document.getElementById("issueRoom");
+
+        const options = allRooms.map(room => `
+            <option value="${Number(room.id)}">
+                ${escapeHTML(room.name)} - ${escapeHTML(room.building)}
+            </option>
+        `).join("");
+
+        bookingRoom.innerHTML =
+            '<option value="">Select a classroom</option>' + options;
+
+        issueRoom.innerHTML =
+            '<option value="">Select classroom</option>' +
+            allRooms.map(room => `
+                <option value="${escapeHTML(room.name)}">
+                    ${escapeHTML(room.name)}
+                </option>
+            `).join("");
+
+    }
+
+
+    // SELECT CLASSROOM
+
+    function selectRoom(roomId) {
+
+        document.getElementById("bookingRoom").value = String(roomId);
+
+        document.getElementById("bookingRoom").scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+    }
+
+
+    // RENDER BOOKINGS
+
+    function renderBookings() {
+
+        const table = document.getElementById("bookingTable");
+
+        if (allBookings.length === 0) {
+
+            table.innerHTML = `
+                <tr>
+                    <td colspan="6" class="empty">
+                        You have not submitted any booking requests.
+                    </td>
+                </tr>
+            `;
+
+            return;
+
+        }
+
+        table.innerHTML = allBookings.map(booking => {
+
+            const status = String(booking.status || "Pending");
+
+            const canCancel = ["Pending", "Approved"].includes(status);
+
+            return `
+
+                <tr>
+
+                    <td>${escapeHTML(booking.room_name)}</td>
+
+                    <td>${escapeHTML(booking.purpose)}</td>
+
+                    <td>${escapeHTML(booking.date)}</td>
+
+                    <td>
+                        ${escapeHTML(booking.start_time)}
+                        -
+                        ${escapeHTML(booking.end_time)}
+                    </td>
+
+                    <td>
+                        <span class="status ${escapeHTML(status)}">
+                            ${escapeHTML(status)}
+                        </span>
+                    </td>
+
+                    <td>
+                        ${
+                            canCancel
+                            ? `<button class="cancel-btn"
+                                onclick="cancelBooking(${Number(booking.id)})">
+                                Cancel
+                              </button>`
+                            : "-"
+                        }
+                    </td>
+
+                </tr>
+
+            `;
+
+        }).join("");
+
+    }
+
+
+    // SUBMIT BOOKING
+
+    document.getElementById("bookingForm")
+        .addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const data = {
+
+                room_id: document.getElementById("bookingRoom").value,
+
+                purpose: document.getElementById("purpose").value,
+
+                date: document.getElementById("bookingDate").value,
+
+                start_time: document.getElementById("startTime").value,
+
+                end_time: document.getElementById("endTime").value
+
+            };
+
+            try {
+
+                const result = await api("/api/bookings", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify(data)
+
+                });
+
+                showMessage(result.message, "success");
+
+                this.reset();
+
+                await loadDashboard();
+
+            } catch (error) {
+
+                showMessage(error.message, "error");
+
+            }
+
+        });
+
+
+    // CANCEL BOOKING
+
+    async function cancelBooking(bookingId) {
+
+        if (!confirm("Are you sure you want to cancel this booking?")) {
+            return;
+        }
+
+        try {
+
+            const result = await api(
+                `/api/bookings/${bookingId}`,
+                {
+                    method: "PATCH"
+                }
+            );
+
+            showMessage(result.message, "success");
+
+            await loadDashboard();
+
+        } catch (error) {
+
+            showMessage(error.message, "error");
+
+        }
+
+    }
+
+
+    // SUBMIT MAINTENANCE ISSUE
+
+    document.getElementById("issueForm")
+        .addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const formData = new FormData(this);
+
+            const image = document.getElementById("image").files[0];
+
+            if (image && image.size > 5 * 1024 * 1024) {
+                showMessage("Image size must not exceed 5 MB", "error");
+                return;
+            }
+
+            try {
+
+                const result = await api("/api/issues", {
+
+                    method: "POST",
+
+                    body: formData
+
+                });
+
+                showMessage(result.message, "success");
+
+                this.reset();
+
+                await loadDashboard();
+
+            } catch (error) {
+
+                showMessage(error.message, "error");
+
+            }
+
+        });
+
+
+    // RENDER MAINTENANCE REPORTS
+
+    function renderIssues() {
+
+        const issueList = document.getElementById("issueList");
+
+        if (allIssues.length === 0) {
+
+            issueList.innerHTML =
+                '<p class="empty">No maintenance reports submitted.</p>';
+
+            return;
+
+        }
+
+        issueList.innerHTML = allIssues.map(issue => {
+
+            const status = String(issue.status || "Reported");
+
+            const statusClass = status.replace(/\s+/g, "-");
+
+            return `
+
+                <div class="issue-card">
+
+                    <h3>${escapeHTML(issue.title)}</h3>
+
+                    <p><strong>Classroom:</strong>
+                        ${escapeHTML(issue.room)}
+                    </p>
+
+                    <p><strong>Category:</strong>
+                        ${escapeHTML(issue.category)}
+                    </p>
+
+                    <p><strong>Priority:</strong>
+                        ${escapeHTML(issue.priority)}
+                    </p>
+
+                    <p><strong>Description:</strong>
+                        ${escapeHTML(issue.description)}
+                    </p>
+
+                    <p><strong>Assigned Staff:</strong>
+                        ${escapeHTML(issue.staff || "Not Assigned Yet")}
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        <span class="status ${escapeHTML(statusClass)}">
+                            ${escapeHTML(status)}
+                        </span>
+                    </p>
+
+                    ${
+                        issue.image
+                        ? `<img
+                            class="issue-image"
+                            src="/uploads/${encodeURIComponent(issue.image)}"
+                            alt="Maintenance issue image"
+                           >`
+                        : ""
+                    }
+
+                </div>
+
+            `;
+
+        }).join("");
+
+    }
+
+
+    // FILTER EVENTS
+
+    document.getElementById("searchRoom")
+        .addEventListener("input", renderRooms);
+
+    document.getElementById("floorFilter")
+        .addEventListener("change", renderRooms);
+
+    document.getElementById("capacityFilter")
+        .addEventListener("input", renderRooms);
+
+
+    // SET MINIMUM BOOKING DATE
+
+    const today = new Date();
+
+    const localToday = [
+        today.getFullYear(),
+        String(today.getMonth() + 1).padStart(2, "0"),
+        String(today.getDate()).padStart(2, "0")
+    ].join("-");
+
+    document.getElementById("bookingDate").min = localToday;
+
+
+    // INITIAL LOAD
+
+    loadDashboard();
+
+</script>
+
+</body>
+</html>

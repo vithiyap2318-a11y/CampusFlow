@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusFlow - Campus Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-icon">C</div>
+        <div>
+            <h2>CampusFlow</h2>
+            <small>Campus Management System</small>
+        </div>
+    </div>
+    <span class="admin-label">Admin Dashboard</span>
+</header>
+
+<div class="container">
+
+    <section class="welcome">
+        <div>
+            <h1>Campus Dashboard</h1>
+            <p>Manage classrooms, bookings and maintenance requests.</p>
+        </div>
+        <span id="currentDate"></span>
+    </section>
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <span>Total Classrooms</span>
+            <h2 id="totalRooms">0</h2>
+        </div>
+        <div class="stat-card">
+            <span>Total Bookings</span>
+            <h2 id="totalBookings">0</h2>
+        </div>
+        <div class="stat-card">
+            <span>Maintenance Issues</span>
+            <h2 id="totalIssues">0</h2>
+        </div>
+        <div class="stat-card">
+            <span>Pending Issues</span>
+            <h2 id="pendingIssues">0</h2>
+        </div>
+    </section>
+
+    <nav class="tabs">
+        <button class="tab active" data-section="roomsSection">Classrooms</button>
+        <button class="tab" data-section="bookingsSection">Bookings</button>
+        <button class="tab" data-section="maintenanceSection">Maintenance</button>
+    </nav>
+
+    <!-- CLASSROOM SECTION -->
+    <section id="roomsSection" class="content-section">
+        <div class="section-heading">
+            <div>
+                <h2>Classroom Management</h2>
+                <p>View and manage classrooms floor-wise.</p>
+            </div>
+            <button class="primary-btn" id="addRoomBtn">+ Add Classroom</button>
+        </div>
+
+        <div class="filters">
+            <input type="text" id="roomSearch" placeholder="Search classroom...">
+
+            <select id="floorFilter">
+                <option value="">All Floors</option>
+                <option value="1">Floor 1</option>
+                <option value="2">Floor 2</option>
+                <option value="3">Floor 3</option>
+            </select>
+
+            <input type="number" id="capacityFilter" placeholder="Minimum capacity">
+        </div>
+
+        <div id="roomsContainer" class="rooms-grid"></div>
+    </section>
+
+    <!-- BOOKING SECTION -->
+    <section id="bookingsSection" class="content-section hidden">
+        <div class="section-heading">
+            <div>
+                <h2>Classroom Bookings</h2>
+                <p>Reserve classrooms and check booking conflicts.</p>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Book a Classroom</h3>
+
+            <form id="bookingForm">
+                <div class="form-grid">
+                    <div>
+                        <label>Classroom</label>
+                        <select id="bookingRoom" required></select>
+                    </div>
+
+                    <div>
+                        <label>Organizer / Department</label>
+                        <input type="text" id="organizer" required>
+                    </div>
+
+                    <div>
+                        <label>Purpose</label>
+                        <input type="text" id="purpose" placeholder="Meeting / Seminar">
+                    </div>
+
+                    <div>
+                        <label>Date</label>
+                        <input type="date" id="bookingDate" required>
+                    </div>
+
+                    <div>
+                        <label>Start Time</label>
+                        <input type="time" id="startTime" required>
+                    </div>
+
+                    <div>
+                        <label>End Time</label>
+                        <input type="time" id="endTime" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="primary-btn">Confirm Booking</button>
+                <p id="bookingMessage" class="message"></p>
+            </form>
+        </div>
+
+        <div class="panel">
+            <h3>Booking Records</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Classroom</th>
+                            <th>Organizer</th>
+                            <th>Purpose</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAINTENANCE SECTION -->
+    <section id="maintenanceSection" class="content-section hidden">
+        <div class="section-heading">
+            <div>
+                <h2>Maintenance Management</h2>
+                <p>Report infrastructure problems and track repairs.</p>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h3>Report a New Issue</h3>
+
+            <form id="issueForm" enctype="multipart/form-data">
+                <div class="form-grid">
+                    <div>
+                        <label>Issue Title</label>
+                        <input type="text" name="title" required
+                               placeholder="Example: Projector not working">
+                    </div>
+
+                    <div>
+                        <label>Classroom</label>
+                        <select name="room" id="issueRoom" required></select>
+                    </div>
+
+                    <div>
+                        <label>Category</label>
+                        <select name="category" required>
+                            <option value="">Select Category</option>
+                            <option>Electrical</option>
+                            <option>Furniture</option>
+                            <option>Network</option>
+                            <option>Projector</option>
+                            <option>Cleaning</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Priority</label>
+                        <select name="priority" required>
+                            <option value="Low">Low</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="High">High</option>
+                            <option value="Critical">Critical</option>
+                        </select>
+                    </div>
+
+                    <div class="full-width">
+                        <label>Description</label>
+                        <textarea name="description" rows="3"
+                                  placeholder="Describe the problem..."></textarea>
+                    </div>
+
+                    <div class="full-width">
+                        <label>Upload Image (Optional)</label>
+                        <input type="file" name="image"
+                               accept="image/png,image/jpeg,image/gif,image/webp">
+                    </div>
+                </div>
+
+                <button type="submit" class="primary-btn">Submit Issue</button>
+                <p id="issueMessage" class="message"></p>
+            </form>
+        </div>
+
+        <div class="panel">
+            <h3>Maintenance Requests</h3>
+            <div id="issuesContainer" class="issues-grid"></div>
+        </div>
+    </section>
+
+</div>
+
+<!-- ADD / EDIT CLASSROOM MODAL -->
+<div id="roomModal" class="modal hidden">
+    <div class="modal-content">
+        <button class="close-btn" id="closeModalBtn">&times;</button>
+        <h2 id="roomModalTitle">Add Classroom</h2>
+
+        <form id="roomForm">
+            <input type="hidden" id="roomId">
+
+            <label>Classroom Name</label>
+            <input type="text" id="roomName" required placeholder="Example: A-101">
+
+            <label>Building Name</label>
+            <input type="text" id="building" required placeholder="Academic Block A">
+
+            <label>Floor</label>
+            <input type="number" id="floor" min="1" required>
+
+            <label>Capacity</label>
+            <input type="number" id="capacity" min="1" required>
+
+            <label>Facilities</label>
+            <div class="facility-options">
+                <label><input type="checkbox" name="facilities" value="Projector"> Projector</label>
+                <label><input type="checkbox" name="facilities" value="AC"> AC</label>
+                <label><input type="checkbox" name="facilities" value="Wi-Fi"> Wi-Fi</label>
+                <label><input type="checkbox" name="facilities" value="Smart Board"> Smart Board</label>
+                <label><input type="checkbox" name="facilities" value="Computer"> Computer</label>
+            </div>
+
+            <button type="submit" class="primary-btn">Save Classroom</button>
+            <p id="roomMessage" class="message"></p>
+        </form>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

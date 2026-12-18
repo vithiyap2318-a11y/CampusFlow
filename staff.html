@@ -1,0 +1,549 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusFlow - Staff Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fb;
+            color: #1e293b;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        header h1 {
+            font-size: 25px;
+        }
+
+        header p {
+            margin-top: 6px;
+            color: #cbd5e1;
+        }
+
+        .logout {
+            background: #ef4444;
+            color: white;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 7px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .welcome {
+            margin-bottom: 22px;
+        }
+
+        .welcome h2 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .stat-card h3 {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card p {
+            font-size: 30px;
+            font-weight: bold;
+            color: #1d4ed8;
+        }
+
+        .section-title {
+            margin-bottom: 18px;
+        }
+
+        .issues-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .issue-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .issue-card h3 {
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .issue-card p {
+            margin: 9px 0;
+            line-height: 1.5;
+            color: #475569;
+            overflow-wrap: anywhere;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            background: #e2e8f0;
+            margin: 4px 4px 8px 0;
+        }
+
+        .priority-high {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .priority-medium {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .priority-low {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .issue-image {
+            width: 100%;
+            max-height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin: 12px 0;
+        }
+
+        .update-area {
+            border-top: 1px solid #e2e8f0;
+            margin-top: 16px;
+            padding-top: 16px;
+        }
+
+        label {
+            display: block;
+            margin: 12px 0 7px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        select, textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 85px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 14px;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .message {
+            margin: 15px 0;
+            padding: 12px;
+            border-radius: 7px;
+            display: none;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .empty {
+            background: white;
+            padding: 35px;
+            text-align: center;
+            border-radius: 12px;
+            color: #64748b;
+            grid-column: 1 / -1;
+        }
+
+        .refresh-btn {
+            width: auto;
+            padding: 10px 18px;
+            margin: 0 0 18px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            .container {
+                width: 92%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>CampusFlow</h1>
+        <p>Maintenance Staff Dashboard</p>
+    </div>
+
+    <div>
+        <span>Welcome, {{ session.get('name', 'Staff') }}</span>
+        &nbsp;&nbsp;
+        <a href="/logout" class="logout">Logout</a>
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h2>Maintenance Work</h2>
+        <p>View your assigned complaints and update their progress.</p>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card">
+            <h3>Total Assigned Issues</h3>
+            <p id="totalIssues">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>In Progress</h3>
+            <p id="progressIssues">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Resolved</h3>
+            <p id="resolvedIssues">0</p>
+        </div>
+    </div>
+
+    <div id="message" class="message"></div>
+
+    <div class="section-title">
+        <h2>My Assigned Complaints</h2>
+    </div>
+
+    <button class="refresh-btn" onclick="loadIssues()">
+        Refresh Complaints
+    </button>
+
+    <div id="issuesContainer" class="issues-grid">
+        <div class="empty">Loading complaints...</div>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 CampusFlow - Integrated Campus Management System
+</footer>
+
+<script>
+    const container = document.getElementById("issuesContainer");
+    const messageBox = document.getElementById("message");
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function(char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[char];
+        });
+    }
+
+    function showMessage(message, type) {
+        messageBox.textContent = message;
+        messageBox.className = "message " + type;
+        messageBox.style.display = "block";
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+
+    function getPriorityClass(priority) {
+        const value = String(priority || "").toLowerCase();
+
+        if (value === "high") return "priority-high";
+        if (value === "medium") return "priority-medium";
+
+        return "priority-low";
+    }
+
+    async function loadIssues() {
+        container.innerHTML =
+            '<div class="empty">Loading complaints...</div>';
+
+        try {
+            const response = await fetch("/api/staff/issues");
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "Unable to load complaints.");
+            }
+
+            const issues = Array.isArray(data) ? data : data.issues || [];
+
+            updateStatistics(issues);
+            renderIssues(issues);
+
+        } catch (error) {
+            container.innerHTML =
+                '<div class="empty">Unable to load complaints. Please refresh.</div>';
+
+            showMessage(error.message, "error");
+        }
+    }
+
+    function updateStatistics(issues) {
+        document.getElementById("totalIssues").textContent =
+            issues.length;
+
+        document.getElementById("progressIssues").textContent =
+            issues.filter(issue =>
+                issue.status === "In Progress"
+            ).length;
+
+        document.getElementById("resolvedIssues").textContent =
+            issues.filter(issue =>
+                issue.status === "Resolved"
+            ).length;
+    }
+
+    function renderIssues(issues) {
+        if (!issues.length) {
+            container.innerHTML = `
+                <div class="empty">
+                    <h3>No Complaints Assigned</h3>
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = issues.map(issue => {
+            const priority = escapeHTML(issue.priority || "Low");
+            const status = issue.status || "Assigned";
+
+            const imageHTML = issue.image
+                ? `<img
+                    class="issue-image"
+                    src="/uploads/${encodeURIComponent(issue.image)}"
+                    alt="Maintenance issue image"
+                    onerror="this.style.display='none'"
+                  >`
+                : "";
+
+            return `
+                <div class="issue-card">
+
+                    <h3>${escapeHTML(issue.title || issue.category || "Maintenance Issue")}</h3>
+
+                    <span class="badge ${getPriorityClass(priority)}">
+                        ${priority} Priority
+                    </span>
+
+                    <span class="badge">
+                        ${escapeHTML(status)}
+                    </span>
+
+                    <p><strong>Room:</strong>
+                        ${escapeHTML(issue.room_name || issue.room || "Not specified")}
+                    </p>
+
+                    <p><strong>Category:</strong>
+                        ${escapeHTML(issue.category || "General")}
+                    </p>
+
+                    <p><strong>Description:</strong><br>
+                        ${escapeHTML(issue.description || "No description")}
+                    </p>
+
+                    <p><strong>Reported By:</strong>
+                        ${escapeHTML(issue.student_name || issue.reporter_name || issue.user_name || "Student")}
+                    </p>
+
+                    <p><strong>Reported Date:</strong>
+                        ${escapeHTML(issue.created_at || "Not available")}
+                    </p>
+
+                    ${imageHTML}
+
+                    <div class="update-area">
+
+                        <h3>Update Work Status</h3>
+
+                        <label>Status</label>
+
+                        <select id="status-${issue.id}">
+                            <option value="In Progress"
+                                ${status === "In Progress" ? "selected" : ""}>
+                                In Progress
+                            </option>
+
+                            <option value="Resolved"
+                                ${status === "Resolved" ? "selected" : ""}>
+                                Resolved
+                            </option>
+                        </select>
+
+                        <label>Work Remarks</label>
+
+                        <textarea
+                            id="remarks-${issue.id}"
+                            placeholder="Enter your maintenance work details..."
+                        >${escapeHTML(issue.remarks || "")}</textarea>
+
+                        <button
+                            id="save-${issue.id}"
+                            onclick="updateIssue(${Number(issue.id)})">
+                            Save Update
+                        </button>
+
+                    </div>
+
+                </div>
+            `;
+        }).join("");
+    }
+
+    async function updateIssue(issueId) {
+        const status = document.getElementById(
+            "status-" + issueId
+        ).value;
+
+        const remarks = document.getElementById(
+            "remarks-" + issueId
+        ).value.trim();
+
+        const button = document.getElementById(
+            "save-" + issueId
+        );
+
+        if (!remarks) {
+            showMessage(
+                "Please enter work remarks before saving.",
+                "error"
+            );
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Saving...";
+
+        try {
+            const response = await fetch(
+                "/api/staff/issues/" + issueId,
+                {
+                    method: "PATCH",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        status: status,
+                        remarks: remarks
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.error || "Unable to update complaint."
+                );
+            }
+
+            showMessage(
+                "Maintenance complaint updated successfully!",
+                "success"
+            );
+
+            await loadIssues();
+
+        } catch (error) {
+            showMessage(error.message, "error");
+
+            button.disabled = false;
+            button.textContent = "Save Update";
+        }
+    }
+
+    loadIssues();
+</script>
+
+</body>
+</html>

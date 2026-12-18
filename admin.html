@@ -1,0 +1,715 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusFlow | Admin Dashboard</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f6fc;color:#18243a}
+header{background:#152b55;color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header h1{font-size:25px}
+header p{font-size:13px;color:#cbd7f0;margin-top:5px}
+.logout{background:#fff;color:#152b55;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold}
+.container{max-width:1250px;margin:30px auto;padding:0 18px}
+.welcome{margin-bottom:22px}
+.welcome h2{font-size:25px;margin-bottom:6px}
+.welcome p{color:#68758b}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-bottom:25px}
+.stat{background:white;padding:22px;border-radius:13px;box-shadow:0 3px 12px #0000000a}
+.stat p{color:#718096;font-size:14px}
+.stat h2{font-size:30px;margin-top:10px;color:#2455a5}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
+.tab{border:0;padding:12px 17px;border-radius:8px;background:white;color:#334155;cursor:pointer;font-weight:bold}
+.tab.active{background:#2455a5;color:white}
+.panel{display:none;background:white;padding:23px;border-radius:13px;box-shadow:0 3px 12px #0000000a;margin-bottom:25px}
+.panel.active{display:block}
+.panel h3{margin-bottom:18px;color:#193665}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:13px;margin-bottom:15px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d8dfeb;border-radius:8px;font-size:14px;background:white}
+textarea{resize:vertical;min-height:80px}
+button{cursor:pointer}
+.primary{background:#2455a5;color:white;border:0;padding:12px 18px;border-radius:8px;font-weight:bold}
+.danger{background:#dc3545;color:white;border:0;padding:8px 12px;border-radius:6px}
+.success{background:#168653;color:white;border:0;padding:8px 12px;border-radius:6px}
+.small-btn{padding:8px 11px;border:0;border-radius:6px;font-weight:bold}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th,td{text-align:left;padding:13px;border-bottom:1px solid #edf0f5;font-size:13px}
+th{background:#f5f7fb;color:#536078}
+.status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:12px;background:#fff0d6;color:#925d00}
+.status.Approved,.status.Resolved{background:#d9f7e7;color:#147344}
+.status.Rejected,.status.Cancelled{background:#ffe1e1;color:#b02a37}
+.status.Assigned,.status.In-Progress{background:#e0edff;color:#2455a5}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:15px}
+.card{border:1px solid #e6eaf1;border-radius:11px;padding:17px;background:#fff}
+.card h4{font-size:17px;margin-bottom:10px}
+.card p{font-size:13px;color:#667085;margin:7px 0;line-height:1.5}
+.card img{width:100%;max-height:180px;object-fit:cover;border-radius:8px;margin-top:10px}
+.card label{display:block;font-size:12px;font-weight:bold;margin:12px 0 5px}
+.card button{margin-top:10px}
+.message{margin:12px 0;padding:12px;border-radius:7px;display:none}
+.message.error{display:block;background:#ffe5e5;color:#a52222}
+.message.ok{display:block;background:#dff7e9;color:#14683d}
+.empty{padding:22px;text-align:center;color:#8290a5}
+.staff-box{background:#f5f8ff;padding:16px;border-radius:10px;margin-bottom:20px}
+.created-account{display:none;background:#e9f8ef;border:1px solid #a9dfbd;color:#14532d;padding:17px;border-radius:10px;margin-top:15px}
+.created-account h4{margin-bottom:10px}
+.credential-row{display:flex;gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap}
+.credential-row strong{min-width:135px}
+.credential-value{font-family:monospace;background:white;padding:8px 10px;border-radius:6px;overflow-wrap:anywhere}
+.copy-btn{background:#176b45;color:white;border:0;padding:8px 11px;border-radius:6px}
+.hint{font-size:12px;color:#64748b;margin-top:8px;line-height:1.5}
+.online{color:#168653;font-weight:bold}
+.offline{color:#64748b;font-weight:bold}
+.muted{color:#64748b}
+
+.priority-badge{
+    display:inline-block;
+    padding:6px 11px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold;
+}
+.priority-urgent{background:#fee2e2;color:#b91c1c}
+.priority-high{background:#ffedd5;color:#c2410c}
+.priority-medium{background:#fef3c7;color:#92400e}
+.priority-low{background:#dcfce7;color:#166534}
+
+.priority-heading{
+    margin:20px 0 12px;
+    color:#193665;
+    font-size:16px;
+}
+
+@media(max-width:600px){
+header{padding:17px}
+.panel{padding:15px}
+.container{margin:20px auto}
+.tabs{gap:5px}
+.tab{padding:10px;font-size:12px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>CampusFlow</h1>
+        <p>Administrator Control Panel</p>
+    </div>
+    <a href="/logout" class="logout">Logout</a>
+</header>
+
+<div class="container">
+
+<div class="welcome">
+    <h2>Welcome, {{ session.get('name', 'Admin') }}</h2>
+    <p>Manage classrooms, student bookings and maintenance staff.</p>
+</div>
+
+<div class="stats">
+    <div class="stat"><p>Total Classrooms</p><h2 id="totalRooms">0</h2></div>
+    <div class="stat"><p>Total Bookings</p><h2 id="totalBookings">0</h2></div>
+    <div class="stat"><p>Pending Requests</p><h2 id="pendingBookings">0</h2></div>
+    <div class="stat"><p>Maintenance Issues</p><h2 id="totalIssues">0</h2></div>
+    <div class="stat"><p>Maintenance Staff</p><h2 id="totalStaff">0</h2></div>
+</div>
+
+<div class="tabs">
+    <button class="tab active" onclick="showTab('bookings',this)">Booking Requests</button>
+    <button class="tab" onclick="showTab('rooms',this)">Classrooms</button>
+    <button class="tab" onclick="showTab('maintenance',this)">Maintenance</button>
+    <button class="tab" onclick="showTab('staff',this)">Staff Management</button>
+</div>
+
+<section id="bookings" class="panel active">
+    <h3>Student Booking Requests</h3>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Classroom</th>
+                    <th>Purpose</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="bookingRows"></tbody>
+        </table>
+    </div>
+</section>
+
+<section id="rooms" class="panel">
+    <h3 id="roomFormTitle">Add New Classroom</h3>
+
+    <form id="roomForm">
+        <input type="hidden" id="roomId">
+
+        <div class="form-grid">
+            <input id="roomName" placeholder="Classroom name e.g. A-101" required>
+            <input id="building" placeholder="Building e.g. Block A" required>
+            <input id="floor" type="number" min="0" placeholder="Floor number" required>
+            <input id="capacity" type="number" min="1" placeholder="Capacity" required>
+            <input id="facilities" placeholder="Facilities: Projector, AC, Wi-Fi">
+        </div>
+
+        <button class="primary" type="submit">Save Classroom</button>
+        <button class="small-btn" type="button" onclick="resetRoomForm()">Clear</button>
+    </form>
+
+    <div id="roomMessage" class="message"></div>
+
+    <h3 style="margin-top:25px">Existing Classrooms</h3>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Building</th>
+                    <th>Floor</th>
+                    <th>Capacity</th>
+                    <th>Facilities</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="roomRows"></tbody>
+        </table>
+    </div>
+</section>
+
+<section id="maintenance" class="panel">
+    <h3>Maintenance Complaints</h3>
+    <p class="muted" style="margin-bottom:15px">
+        Complaints are displayed in priority order: Urgent, High, Medium and Low.
+    </p>
+    <div id="issueCards" class="cards"></div>
+</section>
+
+<section id="staff" class="panel">
+    <h3>Maintenance Staff Management</h3>
+
+    <div class="staff-box">
+        <h4 style="margin-bottom:14px">Create New Staff Account</h4>
+
+        <form id="staffForm">
+            <div class="form-grid">
+                <input id="staffName" placeholder="Staff full name" required>
+                <input id="staffEmail" type="email" placeholder="Staff email address" required>
+                <input id="staffPassword" type="password" placeholder="Temporary password (minimum 8 characters)" minlength="8" required>
+            </div>
+
+            <button class="primary" type="submit" id="createStaffButton">
+                Create Staff Account
+            </button>
+        </form>
+
+        <p class="hint">
+            Admin create panra account details staff-kitta share pannunga.
+            Password create pannumbodhu mattum display aagum.
+        </p>
+
+        <div id="staffMessage" class="message"></div>
+
+        <div id="createdAccount" class="created-account">
+            <h4>Staff account created successfully!</h4>
+
+            <div class="credential-row">
+                <strong>Staff ID:</strong>
+                <span class="credential-value" id="createdStaffCode"></span>
+                <button class="copy-btn" onclick="copyText('createdStaffCode')">Copy</button>
+            </div>
+
+            <div class="credential-row">
+                <strong>Name:</strong>
+                <span class="credential-value" id="createdStaffName"></span>
+            </div>
+
+            <div class="credential-row">
+                <strong>Email:</strong>
+                <span class="credential-value" id="createdStaffEmail"></span>
+                <button class="copy-btn" onclick="copyText('createdStaffEmail')">Copy</button>
+            </div>
+
+            <div class="credential-row">
+                <strong>Temporary Password:</strong>
+                <span class="credential-value" id="createdStaffPassword"></span>
+                <button class="copy-btn" onclick="copyText('createdStaffPassword')">Copy</button>
+            </div>
+
+            <p class="hint">
+                Indha password-ai ippodhe copy/share pannunga.
+                Page refresh pannina password thirumba display aagadhu.
+            </p>
+        </div>
+    </div>
+
+    <h3>Registered Maintenance Staff</h3>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Staff ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Login Status</th>
+                    <th>Last Login</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="staffRows"></tbody>
+        </table>
+    </div>
+</section>
+
+</div>
+
+<script>
+
+let rooms = [];
+let bookings = [];
+let issues = [];
+let staffMembers = [];
+
+function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+    }[c]));
+}
+
+async function api(url, options = {}) {
+    const response = await fetch(url, {
+        ...options,
+        headers: {
+            ...(options.body instanceof FormData ? {} : {'Content-Type': 'application/json'}),
+            ...(options.headers || {})
+        }
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+        throw new Error(data.error || 'Something went wrong');
+    }
+
+    return data;
+}
+
+function showTab(id, button) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+
+    document.getElementById(id).classList.add('active');
+    button.classList.add('active');
+}
+
+function showMessage(id, message, success) {
+    const el = document.getElementById(id);
+    el.textContent = message;
+    el.className = 'message ' + (success ? 'ok' : 'error');
+}
+
+function statusBadge(status) {
+    return `<span class="status ${escapeHTML(status).replace(/\s+/g,'-')}">${escapeHTML(status)}</span>`;
+}
+
+async function loadDashboard() {
+    try {
+        const data = await api('/api/data');
+
+        rooms = data.rooms || [];
+        bookings = data.bookings || [];
+        issues = data.issues || [];
+        staffMembers = data.staff_members || [];
+
+        renderStats();
+        renderBookings();
+        renderRooms();
+        renderIssues();
+        renderStaff();
+
+    } catch (e) {
+        alert(e.message);
+    }
+}
+
+function renderStats() {
+    document.getElementById('totalRooms').textContent = rooms.length;
+    document.getElementById('totalBookings').textContent = bookings.length;
+
+    document.getElementById('pendingBookings').textContent =
+        bookings.filter(x => x.status === 'Pending').length;
+
+    document.getElementById('totalIssues').textContent = issues.length;
+    document.getElementById('totalStaff').textContent = staffMembers.length;
+}
+
+function renderBookings() {
+    const tbody = document.getElementById('bookingRows');
+
+    if (!bookings.length) {
+        tbody.innerHTML = '<tr><td colspan="7" class="empty">No booking requests found.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = bookings.map(x => `
+        <tr>
+            <td>${escapeHTML(x.organizer)}</td>
+            <td>${escapeHTML(x.room_name)}</td>
+            <td>${escapeHTML(x.purpose)}</td>
+            <td>${escapeHTML(x.date)}</td>
+            <td>${escapeHTML(x.start_time)} - ${escapeHTML(x.end_time)}</td>
+            <td>${statusBadge(x.status)}</td>
+            <td>
+                ${x.status === 'Pending'
+                    ? `<button class="small-btn success" onclick="decideBooking(${Number(x.id)},'Approved')">Approve</button>
+                       <button class="small-btn danger" onclick="decideBooking(${Number(x.id)},'Rejected')">Reject</button>`
+                    : '-'}
+            </td>
+        </tr>
+    `).join('');
+}
+
+async function decideBooking(id, status) {
+    try {
+        await api(`/api/bookings/${id}/decision`, {
+            method: 'PATCH',
+            body: JSON.stringify({status})
+        });
+
+        alert('Booking ' + status + ' successfully');
+        await loadDashboard();
+
+    } catch (e) {
+        alert(e.message);
+    }
+}
+
+function renderRooms() {
+    const tbody = document.getElementById('roomRows');
+
+    if (!rooms.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="empty">No classrooms found.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = rooms.map(r => `
+        <tr>
+            <td>${escapeHTML(r.name)}</td>
+            <td>${escapeHTML(r.building)}</td>
+            <td>${escapeHTML(r.floor)}</td>
+            <td>${escapeHTML(r.capacity)}</td>
+            <td>${escapeHTML(r.facilities)}</td>
+            <td>
+                <button class="small-btn success" onclick="editRoom(${Number(r.id)})">Edit</button>
+                <button class="small-btn danger" onclick="deleteRoom(${Number(r.id)})">Delete</button>
+            </td>
+        </tr>
+    `).join('');
+}
+
+function editRoom(id) {
+    const r = rooms.find(x => Number(x.id) === id);
+    if (!r) return;
+
+    document.getElementById('roomId').value = r.id;
+    document.getElementById('roomName').value = r.name;
+    document.getElementById('building').value = r.building;
+    document.getElementById('floor').value = r.floor;
+    document.getElementById('capacity').value = r.capacity;
+    document.getElementById('facilities').value = r.facilities || '';
+
+    document.getElementById('roomFormTitle').textContent = 'Edit Classroom';
+
+    showTab('rooms', document.querySelectorAll('.tab')[1]);
+
+    window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function resetRoomForm() {
+    document.getElementById('roomForm').reset();
+    document.getElementById('roomId').value = '';
+    document.getElementById('roomFormTitle').textContent = 'Add New Classroom';
+}
+
+document.getElementById('roomForm').addEventListener('submit', async e => {
+    e.preventDefault();
+
+    const id = document.getElementById('roomId').value;
+
+    const payload = {
+        name: document.getElementById('roomName').value.trim(),
+        building: document.getElementById('building').value.trim(),
+        floor: document.getElementById('floor').value,
+        capacity: document.getElementById('capacity').value,
+        facilities: document.getElementById('facilities').value.trim()
+    };
+
+    try {
+        await api(id ? `/api/rooms/${id}` : '/api/rooms', {
+            method: id ? 'PUT' : 'POST',
+            body: JSON.stringify(payload)
+        });
+
+        showMessage('roomMessage', 'Classroom saved successfully', true);
+        resetRoomForm();
+        await loadDashboard();
+
+    } catch (e) {
+        showMessage('roomMessage', e.message, false);
+    }
+});
+
+async function deleteRoom(id) {
+    if (!confirm('Are you sure you want to delete this classroom?')) return;
+
+    try {
+        await api(`/api/rooms/${id}`, {method:'DELETE'});
+        await loadDashboard();
+        alert('Classroom deleted successfully');
+
+    } catch (e) {
+        alert(e.message);
+    }
+}
+
+/* PRIORITY ORDER */
+function getPriorityRank(priority) {
+    const order = {
+        'urgent': 1,
+        'high': 2,
+        'medium': 3,
+        'low': 4
+    };
+
+    return order[String(priority || '').trim().toLowerCase()] || 5;
+}
+
+function getPriorityClass(priority) {
+    const value = String(priority || '').trim().toLowerCase();
+
+    if (value === 'urgent') return 'priority-urgent';
+    if (value === 'high') return 'priority-high';
+    if (value === 'medium') return 'priority-medium';
+
+    return 'priority-low';
+}
+
+function renderIssues() {
+    const box = document.getElementById('issueCards');
+
+    if (!issues.length) {
+        box.innerHTML = '<div class="empty">No maintenance complaints reported.</div>';
+        return;
+    }
+
+    // Urgent -> High -> Medium -> Low.
+    // Same priority: newest complaint first.
+    const sortedIssues = [...issues].sort((a, b) => {
+        const priorityDifference =
+            getPriorityRank(a.priority) - getPriorityRank(b.priority);
+
+        if (priorityDifference !== 0) {
+            return priorityDifference;
+        }
+
+        const dateA = new Date(a.created_at || 0).getTime() || 0;
+        const dateB = new Date(b.created_at || 0).getTime() || 0;
+
+        return dateB - dateA;
+    });
+
+    box.innerHTML = sortedIssues.map(i => `
+        <div class="card">
+
+            <h4>${escapeHTML(i.title)}</h4>
+
+            <p>
+                <b>Priority:</b>
+                <span class="priority-badge ${getPriorityClass(i.priority)}">
+                    ${escapeHTML(i.priority || 'Low')}
+                </span>
+            </p>
+
+            <p><b>Room:</b> ${escapeHTML(i.room)}</p>
+            <p><b>Category:</b> ${escapeHTML(i.category)}</p>
+            <p><b>Reported by:</b> ${escapeHTML(i.reporter || 'Student')}</p>
+            <p><b>Description:</b> ${escapeHTML(i.description)}</p>
+            <p><b>Current status:</b> ${statusBadge(i.status)}</p>
+            <p><b>Assigned staff:</b> ${escapeHTML(i.assigned_staff_name || i.staff || 'Not assigned')}</p>
+
+            ${i.image
+                ? `<img src="/uploads/${encodeURIComponent(i.image)}" alt="Issue image">`
+                : ''}
+
+            <label>Assign Maintenance Staff</label>
+
+            <select id="assign-${Number(i.id)}">
+                <option value="">Select staff</option>
+
+                ${staffMembers.map(p => `
+                    <option value="${Number(p.id)}"
+                        ${Number(i.assigned_staff_id) === Number(p.id) ? 'selected' : ''}>
+                        ${escapeHTML(p.staff_code || '')} - ${escapeHTML(p.name)}
+                    </option>
+                `).join('')}
+            </select>
+
+            <label>Update Status</label>
+
+            <select id="issue-status-${Number(i.id)}">
+                ${['Reported','Assigned','In Progress','Resolved'].map(s => `
+                    <option value="${s}" ${i.status === s ? 'selected' : ''}>
+                        ${s}
+                    </option>
+                `).join('')}
+            </select>
+
+            <button class="primary" onclick="saveIssue(${Number(i.id)})">
+                Save Assignment
+            </button>
+
+        </div>
+    `).join('');
+}
+
+async function saveIssue(id) {
+    const staffId = document.getElementById(`assign-${id}`).value;
+    const status = document.getElementById(`issue-status-${id}`).value;
+
+    if (!staffId && status !== 'Reported') {
+        alert('Please assign a staff member first.');
+        return;
+    }
+
+    try {
+        await api(`/api/issues/${id}`, {
+            method:'PATCH',
+            body:JSON.stringify({
+                staff_id: staffId || null,
+                status
+            })
+        });
+
+        alert('Maintenance assignment updated successfully');
+        await loadDashboard();
+
+    } catch (e) {
+        alert(e.message);
+    }
+}
+
+document.getElementById('staffForm').addEventListener('submit', async e => {
+    e.preventDefault();
+
+    const button = document.getElementById('createStaffButton');
+
+    const payload = {
+        name: document.getElementById('staffName').value.trim(),
+        email: document.getElementById('staffEmail').value.trim(),
+        password: document.getElementById('staffPassword').value
+    };
+
+    button.disabled = true;
+    button.textContent = 'Creating...';
+
+    document.getElementById('createdAccount').style.display = 'none';
+
+    try {
+        const result = await api('/api/staff', {
+            method:'POST',
+            body:JSON.stringify(payload)
+        });
+
+        document.getElementById('createdStaffCode').textContent = result.staff_code;
+        document.getElementById('createdStaffName').textContent = result.name;
+        document.getElementById('createdStaffEmail').textContent = result.email;
+        document.getElementById('createdStaffPassword').textContent = result.temporary_password;
+
+        document.getElementById('createdAccount').style.display = 'block';
+        document.getElementById('staffForm').reset();
+
+        showMessage('staffMessage', 'Staff account created. Copy and share the login details now.', true);
+
+        await loadDashboard();
+
+    } catch (err) {
+        showMessage('staffMessage', err.message, false);
+
+    } finally {
+        button.disabled = false;
+        button.textContent = 'Create Staff Account';
+    }
+});
+
+function renderStaff() {
+    const tbody = document.getElementById('staffRows');
+
+    if (!staffMembers.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="empty">No maintenance staff accounts yet.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = staffMembers.map(p => `
+        <tr>
+            <td><b>${escapeHTML(p.staff_code || ('DB-' + p.id))}</b></td>
+            <td>${escapeHTML(p.name)}</td>
+            <td>${escapeHTML(p.email)}</td>
+            <td class="${p.is_online ? 'online' : 'offline'}">
+                ${p.is_online ? '● Online' : '● Offline'}
+            </td>
+            <td>${escapeHTML(p.last_login || 'Never logged in')}</td>
+            <td>
+                <button class="small-btn danger" onclick="deleteStaff(${Number(p.id)})">
+                    Delete
+                </button>
+            </td>
+        </tr>
+    `).join('');
+}
+
+async function deleteStaff(id) {
+    if (!confirm('Delete this staff account?')) return;
+
+    try {
+        await api(`/api/staff/${id}`, {method:'DELETE'});
+        alert('Staff account deleted successfully');
+        await loadDashboard();
+
+    } catch (e) {
+        alert(e.message);
+    }
+}
+
+async function copyText(elementId) {
+    const value = document.getElementById(elementId).textContent;
+
+    try {
+        await navigator.clipboard.writeText(value);
+        alert('Copied successfully');
+
+    } catch (e) {
+        alert('Copy failed. Please select and copy manually: ' + value);
+    }
+}
+
+loadDashboard();
+
+setInterval(loadDashboard, 30000);
+
+</script>
+
+</body>
+</html>
